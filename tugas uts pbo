@@ -1,0 +1,99 @@
+
+using System;
+
+
+abstract class PinjamBuku
+{
+    private string namaAnggota;
+    private string idAnggota;
+    private string judulBuku;
+
+    public void NamaAnggotacuy(string nama)
+    { namaAnggota = nama; }
+
+    public string yesNamaAnggota()
+    { return namaAnggota; }
+
+    public void IdAnggotanya(string id)
+    { idAnggota = id; }
+
+    public string yesIdAnggota()
+    { return idAnggota; }
+
+    public void JudulBukune(string judul)
+    { judulBuku = judul; }
+
+    public string yesJudulBuku()
+    { return judulBuku; }
+
+    public void TampilInfo()
+    {
+        Console.WriteLine("Nama Anggota: " + namaAnggota);
+        Console.WriteLine("ID Anggota: " + idAnggota);
+        Console.WriteLine("Judul Buku: " + judulBuku);
+    }
+
+    public abstract double HitungBiayaPinjam();
+}
+class BukuReguler : PinjamBuku
+{
+    public int lamaHari;
+    public int biayaperHari;
+    public override double HitungBiayaPinjam()
+    {
+        return lamaHari * biayaperHari;
+    }
+}
+class BukuReferensi : PinjamBuku
+{
+    public int lamaHari;
+    public int biayaperHari;
+    public int biayaAsuransi;
+
+    public override double HitungBiayaPinjam()
+    {
+        return (lamaHari * biayaperHari) + biayaAsuransi;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        //punya buku reguler
+        BukuReguler reguler = new BukuReguler();
+
+        reguler.NamaAnggotacuy("Darbim");
+        reguler.IdAnggotanya("252410102013");
+        reguler.JudulBukune("hidayah");
+
+        reguler.lamaHari = 90;
+        reguler.biayaperHari = 90000;
+
+        Console.WriteLine("Buku Reguler");
+        reguler.TampilInfo();
+        Console.WriteLine("Total Biaya: " + reguler.HitungBiayaPinjam());
+
+        Console.WriteLine();
+
+        //punya buku referensi
+        BukuReferensi referensi = new BukuReferensi();
+
+        referensi.NamaAnggotacuy("agus bakul");
+        referensi.IdAnggotanya("252499999999");
+        referensi.JudulBukune("hidayah part 3");
+
+        referensi.lamaHari = 2222;
+        referensi.biayaperHari = 11111;
+        referensi.biayaAsuransi = 1111111;
+
+        Console.WriteLine("Buku Referensi");
+        referensi.TampilInfo();
+        Console.WriteLine("Total Biaya: " + referensi.HitungBiayaPinjam());
+    }
+}
+/////////////////////////////////letsgo no 4
+////gatau deng no 4 lupa ya allah
+///klo syaa coba no 4, codingannya malah error, jadi malah gajadi ditambahin,ujung2nya saya pake yg sudah bisa aja
+///tolongg apa ini abstracttion
+///hell naw
